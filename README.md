@@ -1,6 +1,6 @@
 # 🛡️ CyberShield — Cybersecurity Risk Assessment and Prioritization System
 
-A beginner-friendly, console-based **C++** application that demonstrates how **Data Structures and Algorithms (DSA)** can be used to organize cybersecurity risks, classify their priority, manage risk records, and represent dependencies between IT assets.
+A beginner-friendly, console-based **C++** application that demonstrates how **Data Structures and Algorithms (DSA)** can be used to organize cybersecurity risks, classify their priority, manage risk records, and represent dependencies between IT assets. 
 
 > **Educational project.** CyberShield is a DSA demonstration. It is **not** a real vulnerability scanner, an AI or machine-learning system, or a live network security tool. See [Limitations](#-limitations).
 
