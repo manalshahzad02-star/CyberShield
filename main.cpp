@@ -4,11 +4,6 @@
 #include <cctype>
 using namespace std;
 
-
-// ==========================================
-// 1. ASSET CLASS
-// ==========================================
-
 class Asset {
 public:
     int id;
@@ -24,13 +19,6 @@ public:
     }
 };
 
-
-// ==========================================
-// 2. KEYWORD MATCHING FUNCTIONS
-// ==========================================
-
-// Convert text into lowercase
-
 string makeLower(string text) {
     for (int i = 0; i < text.length(); i++) {
         text[i] = tolower((unsigned char)text[i]);
@@ -39,15 +27,9 @@ string makeLower(string text) {
     return text;
 }
 
-
-// Check whether a phrase exists in text
-
 bool containsKeyword(string text, string keyword) {
     return text.find(keyword) != string::npos;
 }
-
-
-// Check whether a matching phrase is negated
 
 bool isNegated(string text, int position) {
     int start = position - 15;
@@ -66,9 +48,6 @@ bool isNegated(string text, int position) {
 
     return false;
 }
-
-
-// Check a group of keywords
 
 bool checkKeywords(string text, string words[],
                    int size, string& matched) {
@@ -89,11 +68,6 @@ bool checkKeywords(string text, string words[],
     return false;
 }
 
-
-// ==========================================
-// 3. AUTOMATIC RISK IDENTIFICATION
-// ==========================================
-
 bool identifyRisk(string description,
                   string& level,
                   string& matched,
@@ -101,8 +75,6 @@ bool identifyRisk(string description,
                   int& priority) {
 
     string text = makeLower(description);
-
-    // CRITICAL RISK KEYWORDS
 
     string criticalWords[] = {
         "data breach",
@@ -128,8 +100,6 @@ bool identifyRisk(string description,
     }
 
 
-    // HIGH RISK KEYWORDS
-
     string highWords[] = {
         "weak password",
         "weak passwords",
@@ -153,8 +123,6 @@ bool identifyRisk(string description,
     }
 
 
-    // MEDIUM RISK KEYWORDS
-
     string mediumWords[] = {
         "suspicious login",
         "failed login",
@@ -175,9 +143,6 @@ bool identifyRisk(string description,
         return true;
     }
 
-
-    // LOW RISK KEYWORDS
-
     string lowWords[] = {
         "minor issue",
         "temporary issue",
@@ -195,9 +160,6 @@ bool identifyRisk(string description,
         return true;
     }
 
-
-    // UNKNOWN OR UNCLEAR ISSUE
-
     level = "Needs Review";
     matched = "No reliable keyword match";
 
@@ -207,11 +169,6 @@ bool identifyRisk(string description,
 
     return false;
 }
-
-
-// ==========================================
-// 4. RISK CLASS
-// ==========================================
 
 class Risk {
 private:
@@ -266,11 +223,6 @@ public:
     }
 };
 
-
-// ==========================================
-// 5. LINKED LIST - RISK STORAGE
-// ==========================================
-
 class Node {
 public:
     Risk data;
@@ -299,10 +251,6 @@ public:
             delete temp;
         }
     }
-
-
-    // Insert risk at beginning
-
     void addRisk(Risk r) {
 
         Node* newNode = new Node;
@@ -315,8 +263,6 @@ public:
         cout << "\nRisk added successfully!" << endl;
     }
 
-
-    // Display all risks
 
     void displayRisks() {
 
@@ -334,9 +280,6 @@ public:
         }
     }
 
-
-    // Linear search
-
     Risk* searchRisk(int id) {
 
         Node* current = head;
@@ -352,9 +295,6 @@ public:
 
         return NULL;
     }
-
-
-    // Delete risk
 
     bool deleteRisk(int id, Risk& deletedRisk) {
 
@@ -385,9 +325,6 @@ public:
 
         return false;
     }
-
-
-    // Bubble sort by risk priority
 
     void sortRisks() {
 
@@ -426,11 +363,6 @@ public:
     }
 };
 
-
-// ==========================================
-// 6. STACK - UNDO DELETION
-// ==========================================
-
 class UndoStack {
 private:
     Risk items[50];
@@ -466,11 +398,6 @@ public:
         return true;
     }
 };
-
-
-// ==========================================
-// 7. QUEUE - PENDING ASSESSMENTS
-// ==========================================
 
 class AssessmentQueue {
 private:
@@ -517,12 +444,6 @@ public:
         return true;
     }
 };
-
-
-// ==========================================
-// 8. GRAPH - ASSET DEPENDENCIES
-// ==========================================
-
 class AssetGraph {
 private:
     int edges[5][5];
@@ -563,11 +484,6 @@ public:
     }
 };
 
-
-// ==========================================
-// 9. MAIN FUNCTION
-// ==========================================
-
 int main() {
 
     // ASSET ARRAY
@@ -599,9 +515,6 @@ int main() {
     assets[4].type = "Hardware";
     assets[4].owner = "IT Department";
 
-
-    // CREATE DATA STRUCTURES
-
     RiskList riskList;
     UndoStack undoStack;
     AssessmentQueue assessmentQueue;
@@ -611,15 +524,10 @@ int main() {
     int choice;
 
 
-    // GRAPH CONNECTIONS
-
     graph.addConnection(0, 2);
     graph.addConnection(0, 3);
     graph.addConnection(1, 3);
     graph.addConnection(2, 4);
-
-
-    // MAIN MENU
 
     do {
 
@@ -640,18 +548,12 @@ int main() {
         cout << "\n\nEnter your choice: ";
         cin >> choice;
 
-
-        // OPTION 1: DISPLAY ASSETS
-
         if (choice == 1) {
 
             for (int i = 0; i < 5; i++) {
                 assets[i].displayAsset();
             }
         }
-
-
-        // OPTION 2: REPORT SECURITY ISSUE
 
         else if (choice == 2) {
 
@@ -684,15 +586,10 @@ int main() {
             nextRiskId++;
         }
 
-
-        // OPTION 3: DISPLAY ALL RISKS
-
         else if (choice == 3) {
             riskList.displayRisks();
         }
 
-
-        // OPTION 4: SEARCH RISK
 
         else if (choice == 4) {
 
@@ -722,8 +619,6 @@ int main() {
             riskList.displayRisks();
         }
 
-
-        // OPTION 6: DELETE RISK
 
         else if (choice == 6) {
 
@@ -756,8 +651,6 @@ int main() {
         }
 
 
-        // OPTION 7: UNDO DELETION
-
         else if (choice == 7) {
 
             Risk restoredRisk;
@@ -774,7 +667,6 @@ int main() {
         }
 
 
-        // OPTION 8: ADD ASSESSMENT
 
         else if (choice == 8) {
 
@@ -796,9 +688,6 @@ int main() {
                 cout << "Risk not found." << endl;
             }
         }
-
-
-        // OPTION 9: PROCESS ASSESSMENT
 
         else if (choice == 9) {
 
@@ -822,15 +711,9 @@ int main() {
             }
         }
 
-
-        // OPTION 10: DISPLAY GRAPH
-
         else if (choice == 10) {
             graph.displayGraph(assets);
         }
-
-
-        // OPTION 11: EXIT
 
         else if (choice == 11) {
             cout << "\nThank you for using CyberShield!" << endl;
